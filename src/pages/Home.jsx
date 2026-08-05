@@ -45,15 +45,24 @@ const Home = () => {
   });
 
   // ✅ Generate code
-  async function getResponse() {
-    if (!prompt.trim()) return toast.error("Please describe your component first");
+async function getResponse() {
+  if (!prompt.trim()) return toast.error("Please describe your component first");
 
-    try {
-      setLoading(true);
-      const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: `
-     You are an experienced programmer with expertise in web development and UI/UX design. You create modern, animated, and fully responsive UI components. You are highly skilled in HTML, CSS, Tailwind CSS, Bootstrap, JavaScript, React, Next.js, Vue.js, Angular, and more.
+  try {
+    setLoading(true);
+
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${import.meta.env.VITE_GOOGLE_GENAI_API_KEY}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [
+                {
+                  text: `
+You are an experienced programmer with expertise in web development and UI/UX design. You create modern, animated, and fully responsive UI components. You are highly skilled in HTML, CSS, Tailwind CSS, Bootstrap, JavaScript, React, Next.js, Vue.js, Angular, and more.
 
 Now, generate a UI component for: ${prompt}  
 Framework to use: ${frameWork.value}  
@@ -66,18 +75,30 @@ Requirements:
 - Return ONLY the code, formatted properly in **Markdown fenced code blocks**.  
 - Do NOT include explanations, text, comments, or anything else besides the code.  
 - And give the whole code in a single HTML file.
-      `,
-      });
+                  `
+                }
+              ]
+            }
+          ]
+        })
+      }
+    );
 
-      setCode(extractCode(response.text));
-      setOutputScreen(true);
-    } catch (error) {
-      console.error(error);
-      toast.error("Something went wrong while generating code");
-    } finally {
-      setLoading(false);
-    }
-  };
+    const data = await response.json();
+
+    // ✅ Extract code safely
+    const generatedText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    setCode(extractCode(generatedText));
+    setOutputScreen(true);
+
+  } catch (error) {
+    console.error(error);
+    toast.error("Something went wrong while generating code");
+  } finally {
+    setLoading(false);
+  }
+}
+
 
   // ✅ Copy Code
   const copyCode = async () => {
