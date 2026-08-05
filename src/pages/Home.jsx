@@ -40,7 +40,7 @@ const Home = () => {
 
   // ⚠️ API Key (you said you want it inside the file)
   const ai = new GoogleGenAI({
-    apiKey: import.meta.env.VITE_GOOGLE_GENAI_API_KEY,
+    apiKey: "AQ.Ab8RN6LQy9mBjatJcAfd40-sqRflZSnXK-UjV5Ybgr1iLNPKOg",
     // apiKey: "AIzaSyD7Fhb99-PUl8--wuJiZNnEwRUYGUr-R4U"
   });
 
