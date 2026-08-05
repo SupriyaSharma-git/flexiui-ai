@@ -7,7 +7,7 @@ import NoPage from './pages/NoPage';
 const App = () => {
   return (
     <>
-      <BrowserRouter>
+      <BrowserRouter basename="/flexiui-ai">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="*" element={<NoPage />} />
