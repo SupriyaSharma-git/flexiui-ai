@@ -1,14 +1,17 @@
 {
+  "homepage": "https://SupriyaSharma-git.github.io/flexiui-ai/",
   "name": "ai-com-gen",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
-  },
+   "scripts": {
+  "dev": "vite",
+  "build": "vite build",
+  "lint": "eslint .",
+  "preview": "vite preview",
+  "predeploy": "npm run build",
+  "deploy": "gh-pages -d dist"
+},
   "dependencies": {
     "@google/genai": "^1.16.0",
     "@monaco-editor/react": "^4.7.0",
