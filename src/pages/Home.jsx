@@ -44,7 +44,7 @@ const Home = () => {
     // apiKey: "AIzaSyD7Fhb99-PUl8--wuJiZNnEwRUYGUr-R4U"
   });
 
-  // ✅ Generate code
+  // ✅ Generate code using fetch
 async function getResponse() {
   if (!prompt.trim()) return toast.error("Please describe your component first");
 
